@@ -65,7 +65,7 @@ void * JSONNode::getThisLock(JSONNode * pthis) json_nothrow {
     if (pthis -> internal -> mylock != 0){
 	   return pthis -> internal -> mylock;
     }
-    JSON_ASSERT(global_mutex != 0, JSON_TEXT("No global_mutex"));  //this is safe, because it's just goingi to return 0 anyway
+    JSON_ASSERT(global_mutex != 0, JSON_TEXT("No global_mutex"));  //this is safe, because it's just going to return 0 anyway
     return global_mutex;
 }
 

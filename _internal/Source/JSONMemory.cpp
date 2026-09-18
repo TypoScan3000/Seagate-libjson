@@ -40,7 +40,7 @@
     public:
 		LIBJSON_OBJECT(mempool_callback_setter)
         inline mempool_callback_setter(void) json_nothrow {
-		`	LIBJSON_CTOR;
+			LIBJSON_CTOR;
             mempool_callbacks::set(std::malloc, std::realloc, std::free);
         }
     private:
@@ -111,7 +111,7 @@ void * JSONMemory::json_realloc(void * ptr, size_t siz) json_nothrow {
 }
 
 #ifdef JSON_MEMORY_POOL
-    //it is okay to pass null to these callbacks, no make sure they function exists
+    //it is okay to pass null to these callbacks, so make sure the function exists
     static void * malloc_proxy(size_t siz) json_nothrow {
        if (json_malloc_t callback = JSONSingleton<json_malloc_t>::get()){
 	       return callback(siz);
